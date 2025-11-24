@@ -16,19 +16,15 @@ class MyApp extends StatelessWidget {
     final Color mediumGrey = Colors.grey.shade500;
     final Color lightGrey = Colors.grey.shade300;
 
-    // Колір для заголовків (темно-сірий)
-    const Color headerColor = Color(0xFF616161);
-
     return MaterialApp(
       title: 'Auth Theme Grey Demo',
       debugShowCheckedModeBanner: false,
 
       theme: ThemeData(
-        // 1. Основна палітра кольорів
         primarySwatch: primaryGrey,
         primaryColor: darkGrey,
 
-        // 2. Стилізація Elevated Buttons (для головної дії)
+        // Стилізація Elevated Buttons
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
             minimumSize: const Size(double.infinity, 48),
@@ -42,7 +38,7 @@ class MyApp extends StatelessWidget {
           ),
         ),
 
-        // 3. Стилізація Outlined Buttons (для додаткової дії)
+        // Стилізація Outlined Buttons
         outlinedButtonTheme: OutlinedButtonThemeData(
           style: OutlinedButton.styleFrom(
             minimumSize: const Size(double.infinity, 48),
@@ -56,7 +52,7 @@ class MyApp extends StatelessWidget {
           ),
         ),
 
-        // 4. Стилізація TextField (Поля вводу)
+        // Стилізація TextField
         inputDecorationTheme: InputDecorationTheme(
           border: const OutlineInputBorder(
             borderRadius: BorderRadius.all(Radius.circular(8)),
@@ -72,7 +68,6 @@ class MyApp extends StatelessWidget {
           contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
         ),
       ),
-      // Стартовий екран
       home: const SignInScreen(),
     );
   }
