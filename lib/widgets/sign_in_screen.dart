@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'signup_screen.dart';
 import 'reset_password_screen.dart';
 
+import '../services/api_service.dart';
+
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
 
@@ -14,14 +16,28 @@ class _SignInScreenState extends State<SignInScreen> {
   final TextEditingController _loginController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
-  void _showLoginDialog(BuildContext context) {
+  final ApiService _apiService = ApiService();
+
+  void _showLoginDialog(BuildContext context) async {
     if (_formKey.currentState!.validate()) {
+
+      final data = {
+        'action': 'login',
+        'login': _loginController.text,
+        'password': _passwordController.text,
+      };
+
+      final response = await _apiService.sendPost('login', data);
+
       showDialog(
         context: context,
         builder: (BuildContext ctx) {
-          return AlertDialog( // Виправлено: видалено const
-            title: const Text('Message'),
-            content: const Text("Need to implement"),
+          return AlertDialog(
+            title: const Text('API Response'),
+            content: Text(
+              'Status: ${response.statusCode}\n'
+                  'Data sent to RequestCatcher.',
+            ),
             actions: <Widget>[
               TextButton(
                 onPressed: () => Navigator.of(ctx).pop(),

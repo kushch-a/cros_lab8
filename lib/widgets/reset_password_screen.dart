@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../services/api_service.dart';
+
 class ResetPasswordScreen extends StatefulWidget {
   const ResetPasswordScreen({super.key});
 
@@ -11,14 +13,29 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _emailController = TextEditingController();
 
-  void _showResetDialog() {
+  final ApiService _apiService = ApiService();
+
+  void _showResetDialog() async {
     if (_formKey.currentState!.validate()) {
+
+      final data = {
+        'action': 'reset_password',
+        'email': _emailController.text,
+      };
+
+      // Надсилання запиту через dio
+      final response = await _apiService.sendPost('reset', data); // POST на /reset
+
+      // Відображення результату
       showDialog(
         context: context,
         builder: (BuildContext ctx) {
-          return AlertDialog( // Виправлено: видалено const
-            title: const Text('Message'),
-            content: const Text("Need to implement"),
+          return AlertDialog(
+            title: const Text('API Response'),
+            content: Text(
+              'Status: ${response.statusCode}\n'
+                  'Data sent to RequestCatcher.',
+            ),
             actions: <Widget>[
               TextButton(
                 onPressed: () => Navigator.of(ctx).pop(),

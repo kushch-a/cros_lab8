@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../services/api_service.dart';
+
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
 
@@ -14,14 +16,31 @@ class _SignupScreenState extends State<SignupScreen> {
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _confirmPasswordController = TextEditingController();
 
-  void _showSignupDialog() {
+  final ApiService _apiService = ApiService();
+
+  void _showSignupDialog() async {
     if (_formKey.currentState!.validate()) {
+
+      final data = {
+        'action': 'register',
+        'name': _nameController.text,
+        'email': _emailController.text,
+        'password': _passwordController.text,
+      };
+
+      // Надсилання запиту через dio
+      final response = await _apiService.sendPost('signup', data); // POST на /signup
+
+      // Відображення результату
       showDialog(
         context: context,
         builder: (BuildContext ctx) {
-          return AlertDialog( // Виправлено: видалено const
-            title: const Text('Message'),
-            content: const Text("Need to implement"),
+          return AlertDialog(
+            title: const Text('API Response'),
+            content: Text(
+              'Status: ${response.statusCode}\n'
+                  'Data sent to RequestCatcher.',
+            ),
             actions: <Widget>[
               TextButton(
                 onPressed: () => Navigator.of(ctx).pop(),
